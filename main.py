@@ -158,9 +158,9 @@ def wrap_words(text, max_px, scale):
 # Every entry below was checked against Reuters / AP / CNN / AFP / BBC
 # reporting dated 27-29 Nov 2026.  "day" is the day the event happened
 # or was first reported; "lon"/"lat" place the dot on the map.
-# Headlines are kept to two wrapped lines at scale 3 in a 329px card
-# (max 16 chars a line, wrap width 290px); sub-lines are kept to one
-# wrapped line at scale 2 (max 26 chars, wrap width 312px).  Every
+# Headlines are kept to two wrapped lines at scale 3 in a 246px card
+# (max 12 chars a line, wrap width 213px); sub-lines are kept to one
+# wrapped line at scale 2 (max 19 chars, wrap width 229px).  Every
 # head/sub below was checked to fit those widths.
 LEAD = {
     "kicker": "LEAD  -  SPAIN VOTES TODAY",
@@ -172,108 +172,138 @@ LEAD = {
     "lat": 40.4,
 }
 
-# v2 (readability): 36 -> 24 cards.  Cut the 7 weakest 27 NOV cards
-# and the 5 weakest 28 NOV sport cards; all 6 cards dated 29 NOV kept.
+# v3 (density + readability): 24 -> 31 cards.  Restored the 7 cut
+# 27 NOV cards (all 5 repetitive 28 NOV sport scores stay cut);
+# headlines re-cut to two lines of max 12 chars for the 4-col grid
+# so every head still reads at ~300px.  All 6 cards dated 29 NOV kept.
 CARDS = [
     # -- 29 NOV ------------------------------------------------------------
     {"region": "UKRAINE", "day": "29 NOV", "kind": "war",
      "head": "RUSSIA DOWNS 1,017 DRONES",
-     "sub": "Kyiv: 3 killed; 2nd night",
+     "sub": "Kyiv: 3 killed",
      "lon": 30.5, "lat": 50.4},
     {"region": "MIDEAST", "day": "29 NOV", "kind": "war",
-     "head": "SAUDI STOPS 3 HOUTHI MISSILES",
-     "sub": "One at Riyadh, two in east",
+     "head": "SAUDI STOPS 3 MISSILES",
+     "sub": "One over Riyadh",
      "lon": 46.7, "lat": 24.7},
     {"region": "MIDEAST", "day": "29 NOV", "kind": "vote",
-     "head": "NETANYAHU MEETS EISENKOT",
-     "sub": "PM offers rival first turn",
+     "head": "NETANYAHU MEETS RIVAL",
+     "sub": "Offers first turn",
      "lon": 34.8, "lat": 32.1},
     {"region": "S ASIA", "day": "29 NOV", "kind": "protest",
      "head": "BANGLADESH LOCKDOWN",
-     "sub": "120 platoons guard streets",
+     "sub": "120 platoons out",
      "lon": 90.4, "lat": 23.8},
     {"region": "EUROPE", "day": "29 NOV", "kind": "vote",
-     "head": "SWISS VOTE ON ARMS EXPORTS",
-     "sub": "Split 49-48, Ukraine out",
+     "head": "SWISS VOTES ARMS EXPORTS",
+     "sub": "49-48; Ukraine out",
      "lon": 7.4, "lat": 46.8},
     {"region": "SE ASIA", "day": "29 NOV", "kind": "court",
-     "head": "DUTERTE ICC TRIAL OPENS MON",
-     "sub": "3 counts; 500 victims join",
+     "head": "DUTERTE ICC TRIAL OPENS",
+     "sub": "500 victims join",
      "lon": 121.0, "lat": 14.6},
     # -- 28 NOV ------------------------------------------------------------
     {"region": "UKRAINE", "day": "28 NOV", "kind": "war",
-     "head": "RUSSIA: 1,246 DRONES DOWNED",
-     "sub": "123 bound for Moscow",
+     "head": "RUSSIA DOWNS 1,246 DRONES",
+     "sub": "123 for Moscow",
      "lon": 37.6, "lat": 55.7},
     {"region": "E ASIA", "day": "28 NOV", "kind": "vote",
      "head": "TAIWAN: KMT KEEPS TAIPEI",
-     "sub": "KMT 11 of 22; Chiang 54%",
+     "sub": "KMT 11 of 22",
      "lon": 121.6, "lat": 25.0},
     {"region": "SE ASIA", "day": "28 NOV", "kind": "war",
-     "head": "MYANMAR STRIKES KILL 30+",
-     "sub": "Wedding hit; toll unclear",
+     "head": "MYANMAR: 30+ KILLED",
+     "sub": "Wedding hit",
      "lon": 96.0, "lat": 21.0},
     {"region": "S ASIA", "day": "28 NOV", "kind": "alert",
-     "head": "BLAST BY AFGHAN SCHOOL KILLS 7",
-     "sub": "Mining explosives blamed",
+     "head": "SCHOOL BLAST KILLS 7",
+     "sub": "Explosives blamed",
      "lon": 71.0, "lat": 34.7},
     {"region": "N AMERICA", "day": "28 NOV", "kind": "culture",
-     "head": "BEACH BOYS' MIKE LOVE DIES AT 85",
-     "sub": "Sang 'California Girls'",
+     "head": "BEACH BOYS' MIKE LOVE 85",
+     "sub": "Singer dies at 85",
      "lon": -118.4, "lat": 34.0},
     {"region": "SPORT", "day": "28 NOV", "kind": "sport",
-     "head": "ALAVES STUN REAL MADRID 2-1",
-     "sub": "VAR overturns penalty",
+     "head": "ALAVES 2-1 REAL MADRID",
+     "sub": "VAR overturns pen",
      "lon": -3.7, "lat": 40.4},
     {"region": "S AMERICA", "day": "28 NOV", "kind": "sport",
-     "head": "PALMEIRAS WIN 4TH LIBERTADORES",
-     "sub": "Sosa settles it in final",
+     "head": "PALMEIRAS 4TH TITLE",
+     "sub": "Sosa settles final",
      "lon": -56.2, "lat": -34.9},
     {"region": "N AMERICA", "day": "28 NOV", "kind": "alert",
-     "head": "M5.0 QUAKE HITS LOS ANGELES",
-     "sub": "40+ aftershocks at LAX",
+     "head": "M5.0 QUAKE HITS L.A.",
+     "sub": "40+ aftershocks",
      "lon": -118.4, "lat": 34.0},
     {"region": "AFRICA", "day": "28 NOV", "kind": "war",
-     "head": "PIRATES SEIZE UAE SHIP",
-     "sub": "6 gunmen board; crew safe",
+     "head": "PIRATES TAKE UAE SHIP",
+     "sub": "Crew safe; 6 gunmen",
      "lon": 48.0, "lat": 12.9},
     {"region": "EUROPE", "day": "28 NOV", "kind": "protest",
-     "head": "TIRANA PROTEST TURNS VIOLENT",
-     "sub": "Students want Rama out",
+     "head": "TIRANA PROTEST RIOT",
+     "sub": "Students vs Rama",
      "lon": 19.8, "lat": 41.3},
     {"region": "EUROPE", "day": "28 NOV", "kind": "alert",
      "head": "14 DEAD ON MIGRANT BOAT",
-     "sub": "From Gambia; 84 survive",
+     "sub": "84 survive",
      "lon": -18.0, "lat": 27.7},
     {"region": "EUROPE", "day": "28 NOV", "kind": "war",
-     "head": "DRONES REPELLED AT LAKENHEATH",
-     "sub": "Iran suspected, none found",
+     "head": "DRONES AT LAKENHEATH",
+     "sub": "Iran suspected",
      "lon": 0.5, "lat": 52.4},
     {"region": "MIDEAST", "day": "28 NOV", "kind": "vote",
-     "head": "8 NATIONS URGE PALESTINE VOTE",
-     "sub": "Abbas delayed poll; 20 yrs",
+     "head": "8 NATIONS URGE VOTE",
+     "sub": "Abbas delayed poll",
      "lon": 35.2, "lat": 31.9},
     {"region": "EUROPE", "day": "28 NOV", "kind": "money",
-     "head": "SAAB WINS $492M UKRAINE ORDER",
+     "head": "SAAB WINS $492M ORDER",
      "sub": "Giraffe 1X due 2027",
      "lon": 18.0, "lat": 59.3},
     {"region": "S AMERICA", "day": "28 NOV", "kind": "alert",
-     "head": "HONDURAS BUS PLUNGE KILLS 9",
-     "sub": "Bus falls into ravine",
+     "head": "BUS PLUNGE KILLS 9",
+     "sub": "Bus in ravine",
      "lon": -87.2, "lat": 14.1},
     {"region": "AFRICA", "day": "28 NOV", "kind": "war",
-     "head": "TIGRAY FIGHTING FLARES",
+     "head": "TIGRAY WAR FLARES UP",
      "sub": "G7 voices concern",
      "lon": 39.5, "lat": 13.5},
-    # -- 27 NOV (only the two strongest kept) ---------------------------
+    # -- 27 NOV (restored 7 + the two strongest kept) ------------------
     {"region": "MIDEAST", "day": "27 NOV", "kind": "war",
-     "head": "MSF STAFF KILLED IN GAZA",
-     "sub": "MSF: direct hit on clinic",
+     "head": "MSF KILLED IN GAZA",
+     "sub": "Hit on clinic",
      "lon": 34.5, "lat": 31.5},
     {"region": "EUROPE", "day": "27 NOV", "kind": "money",
-     "head": "FRANCE SLIPS INTO RECESSION",
+     "head": "FRANCE IN RECESSION",
      "sub": "GDP down 0.2% in Q3",
      "lon": 2.3, "lat": 48.9},
+    {"region": "S AMERICA", "day": "27 NOV", "kind": "alert",
+     "head": "ECUADOR: 34 KILLED",
+     "sub": "47,000 affected",
+     "lon": -78.5, "lat": -0.2},
+    {"region": "N AMERICA", "day": "27 NOV", "kind": "money",
+     "head": "$6BN BANK SHUT DOWN",
+     "sub": "Biggest US failure",
+     "lon": -87.6, "lat": 37.9},
+    {"region": "AFRICA", "day": "27 NOV", "kind": "court",
+     "head": "KENYA CULT CHIEF GUILTY",
+     "sub": "Serving 200 years",
+     "lon": 39.7, "lat": -4.0},
+    {"region": "EUROPE", "day": "27 NOV", "kind": "tech",
+     "head": "BELGIUM HALTS GOOGLE",
+     "sub": "Ruled illegal",
+     "lon": 4.4, "lat": 50.4},
+    {"region": "N AMERICA", "day": "27 NOV", "kind": "alert",
+     "head": "TRUMP AIDES ONTO BASES",
+     "sub": "Cites Iran threats",
+     "lon": -77.0, "lat": 38.9},
+    {"region": "N AMERICA", "day": "27 NOV", "kind": "protest",
+     "head": "MEXICO SLAMS DEA TIP LINE",
+     "sub": "Sheinbaum objects",
+     "lon": -99.0, "lat": 19.4},
+    {"region": "S AMERICA", "day": "27 NOV", "kind": "alert",
+     "head": "PERU CRASH KILLS 8",
+     "sub": "Mi-17 down in VRAEM",
+     "lon": -73.9, "lat": -12.9},
 ]
 
 TIMELINE = [
@@ -581,7 +611,7 @@ def build_sheet():
 
     # --- story grid ----------------------------------------------------
     grid_y = 352
-    cols = 3
+    cols = 4
     rows = 8
     gap = 4
     cw = (PAGE_W - 2 * margin - (cols - 1) * gap) // cols
@@ -598,12 +628,12 @@ def build_sheet():
         draw_icon(page, x + cw - 21, y + 4, card["kind"], colour)
         page.text(x + 8, y + 5,
                   card["region"] + "  -  " + card["day"], 1, colour)
-        head_lines = wrap_words(card["head"], 290, 3)
+        head_lines = wrap_words(card["head"], 213, 3)
         hy = y + 14
         for line in head_lines[:2]:
             page.text(x + 8, hy, line, 3, INK)
             hy += 21
-        sub_lines = wrap_words(card["sub"], 312, 2)
+        sub_lines = wrap_words(card["sub"], 229, 2)
         if sub_lines:
             page.text(x + 8, y + 59, sub_lines[0], 2, SOFT)
 
