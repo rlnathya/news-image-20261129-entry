@@ -158,167 +158,122 @@ def wrap_words(text, max_px, scale):
 # Every entry below was checked against Reuters / AP / CNN / AFP / BBC
 # reporting dated 27-29 Nov 2026.  "day" is the day the event happened
 # or was first reported; "lon"/"lat" place the dot on the map.
-# Headlines are kept to two wrapped lines at scale 2 in a 244px card;
-# sub-lines are kept to one wrapped line at scale 1.
+# Headlines are kept to two wrapped lines at scale 3 in a 329px card
+# (max 16 chars a line, wrap width 290px); sub-lines are kept to one
+# wrapped line at scale 2 (max 26 chars, wrap width 312px).  Every
+# head/sub below was checked to fit those widths.
 LEAD = {
     "kicker": "LEAD  -  SPAIN VOTES TODAY",
     "head": "SPAIN VOTES AS FAR RIGHT EYES A FIRST PLACE IN GOVERNMENT",
-    "deck": ("Polls point to a conservative win, but the People's Party "
-             "looks short of a majority without Vox. 350 seats at stake; "
-             "polls close 19:00 GMT."),
+    "deck": ("PP leads the polls but looks short of a majority without "
+             "Vox. 350 seats at stake; polls close 19:00 GMT."),
     "day": "29 NOV",
     "lon": -3.7,
     "lat": 40.4,
 }
 
+# v2 (readability): 36 -> 24 cards.  Cut the 7 weakest 27 NOV cards
+# and the 5 weakest 28 NOV sport cards; all 6 cards dated 29 NOV kept.
 CARDS = [
     # -- 29 NOV ------------------------------------------------------------
     {"region": "UKRAINE", "day": "29 NOV", "kind": "war",
-     "head": "RUSSIA DOWNS 1,017 DRONES, 2ND NIGHT",
-     "sub": "Kyiv: 3 killed; 2nd night over 1,000.",
+     "head": "RUSSIA DOWNS 1,017 DRONES",
+     "sub": "Kyiv: 3 killed; 2nd night",
      "lon": 30.5, "lat": 50.4},
     {"region": "MIDEAST", "day": "29 NOV", "kind": "war",
      "head": "SAUDI STOPS 3 HOUTHI MISSILES",
-     "sub": "One aimed at Riyadh, two at the east.",
+     "sub": "One at Riyadh, two in east",
      "lon": 46.7, "lat": 24.7},
     {"region": "MIDEAST", "day": "29 NOV", "kind": "vote",
-     "head": "NETANYAHU, EISENKOT MEET ON UNITY",
-     "sub": "PM offers rival first turn as premier.",
+     "head": "NETANYAHU MEETS EISENKOT",
+     "sub": "PM offers rival first turn",
      "lon": 34.8, "lat": 32.1},
     {"region": "S ASIA", "day": "29 NOV", "kind": "protest",
-     "head": "BANGLADESH LOCKDOWN AS PARTY PROTESTS",
-     "sub": "120 guard platoons out; roads blocked.",
+     "head": "BANGLADESH LOCKDOWN",
+     "sub": "120 platoons guard streets",
      "lon": 90.4, "lat": 23.8},
     {"region": "EUROPE", "day": "29 NOV", "kind": "vote",
-     "head": "SWISS VOTE ON EASING ARMS EXPORTS",
-     "sub": "Polls split 49-48; Ukraine excluded.",
+     "head": "SWISS VOTE ON ARMS EXPORTS",
+     "sub": "Split 49-48, Ukraine out",
      "lon": 7.4, "lat": 46.8},
     {"region": "SE ASIA", "day": "29 NOV", "kind": "court",
-     "head": "DUTERTE ICC TRIAL OPENS ON MONDAY",
-     "sub": "3 counts; 500 victims take part.",
+     "head": "DUTERTE ICC TRIAL OPENS MON",
+     "sub": "3 counts; 500 victims join",
      "lon": 121.0, "lat": 14.6},
     # -- 28 NOV ------------------------------------------------------------
     {"region": "UKRAINE", "day": "28 NOV", "kind": "war",
-     "head": "RUSSIA CLAIMS 1,246 DRONES DOWNED",
-     "sub": "Near-record; 123 bound for Moscow.",
+     "head": "RUSSIA: 1,246 DRONES DOWNED",
+     "sub": "123 bound for Moscow",
      "lon": 37.6, "lat": 55.7},
     {"region": "E ASIA", "day": "28 NOV", "kind": "vote",
-     "head": "TAIWAN: KMT KEEPS TAIPEI, DPP GAINS",
-     "sub": "KMT 11 of 22, DPP 10; Chiang 54%.",
+     "head": "TAIWAN: KMT KEEPS TAIPEI",
+     "sub": "KMT 11 of 22; Chiang 54%",
      "lon": 121.6, "lat": 25.0},
     {"region": "SE ASIA", "day": "28 NOV", "kind": "war",
-     "head": "MYANMAR STRIKES KILL 30+ AT WEDDING",
-     "sub": "Wedding, Rakhine hit; toll unclear.",
+     "head": "MYANMAR STRIKES KILL 30+",
+     "sub": "Wedding hit; toll unclear",
      "lon": 96.0, "lat": 21.0},
     {"region": "S ASIA", "day": "28 NOV", "kind": "alert",
      "head": "BLAST BY AFGHAN SCHOOL KILLS 7",
-     "sub": "Mining explosives blamed in Kunar.",
+     "sub": "Mining explosives blamed",
      "lon": 71.0, "lat": 34.7},
     {"region": "N AMERICA", "day": "28 NOV", "kind": "culture",
      "head": "BEACH BOYS' MIKE LOVE DIES AT 85",
-     "sub": "Sang 'California Girls'; died Sat.",
+     "sub": "Sang 'California Girls'",
      "lon": -118.4, "lat": 34.0},
     {"region": "SPORT", "day": "28 NOV", "kind": "sport",
      "head": "ALAVES STUN REAL MADRID 2-1",
-     "sub": "Bellingham off; VAR overturns penalty.",
+     "sub": "VAR overturns penalty",
      "lon": -3.7, "lat": 40.4},
     {"region": "S AMERICA", "day": "28 NOV", "kind": "sport",
      "head": "PALMEIRAS WIN 4TH LIBERTADORES",
-     "sub": "Sosa settles it; Brazil's 8th in row.",
+     "sub": "Sosa settles it in final",
      "lon": -56.2, "lat": -34.9},
-    {"region": "SPORT", "day": "28 NOV", "kind": "sport",
-     "head": "BRENTFORD ROUT MAN UTD 4-0",
-     "sub": "Wilson brace; United 19th in league.",
-     "lon": -2.3, "lat": 53.5},
-    {"region": "SPORT", "day": "28 NOV", "kind": "sport",
-     "head": "INTER THRASH GENOA 4-0, GO 2ND",
-     "sub": "Thuram scores twice; Lazio stay top.",
-     "lon": 9.2, "lat": 45.5},
-    {"region": "SPORT", "day": "28 NOV", "kind": "sport",
-     "head": "PSG BEAT LORIENT 2-0, LEAD GROWS",
-     "sub": "Mayulu, Dembele score; lead now six.",
-     "lon": 2.3, "lat": 48.9},
     {"region": "N AMERICA", "day": "28 NOV", "kind": "alert",
-     "head": "M5.0 QUAKE RATTLES LOS ANGELES",
-     "sub": "40+ aftershocks; LAX glass breaks.",
+     "head": "M5.0 QUAKE HITS LOS ANGELES",
+     "sub": "40+ aftershocks at LAX",
      "lon": -118.4, "lat": 34.0},
     {"region": "AFRICA", "day": "28 NOV", "kind": "war",
-     "head": "PIRATES SEIZE UAE SHIP OFF YEMEN",
-     "sub": "6 gunmen board; crew safe, ship freed.",
+     "head": "PIRATES SEIZE UAE SHIP",
+     "sub": "6 gunmen board; crew safe",
      "lon": 48.0, "lat": 12.9},
     {"region": "EUROPE", "day": "28 NOV", "kind": "protest",
      "head": "TIRANA PROTEST TURNS VIOLENT",
-     "sub": "Students want Rama out; gas fired.",
+     "sub": "Students want Rama out",
      "lon": 19.8, "lat": 41.3},
     {"region": "EUROPE", "day": "28 NOV", "kind": "alert",
-     "head": "14 DEAD ON MIGRANT BOAT OFF CANARIES",
-     "sub": "From Gambia; 84 survivors landed.",
+     "head": "14 DEAD ON MIGRANT BOAT",
+     "sub": "From Gambia; 84 survive",
      "lon": -18.0, "lat": 27.7},
     {"region": "EUROPE", "day": "28 NOV", "kind": "war",
-     "head": "6 DRONES REPELLED AT LAKENHEATH",
-     "sub": "FT: Iran suspected; none recovered.",
+     "head": "DRONES REPELLED AT LAKENHEATH",
+     "sub": "Iran suspected, none found",
      "lon": 0.5, "lat": 52.4},
     {"region": "MIDEAST", "day": "28 NOV", "kind": "vote",
      "head": "8 NATIONS URGE PALESTINE VOTE",
-     "sub": "Abbas delayed poll; no vote in 20 yrs.",
+     "sub": "Abbas delayed poll; 20 yrs",
      "lon": 35.2, "lat": 31.9},
     {"region": "EUROPE", "day": "28 NOV", "kind": "money",
-     "head": "SAAB WINS $492M UKRAINE RADAR ORDER",
-     "sub": "Giraffe 1X due 2027; defence boom.",
+     "head": "SAAB WINS $492M UKRAINE ORDER",
+     "sub": "Giraffe 1X due 2027",
      "lon": 18.0, "lat": 59.3},
     {"region": "S AMERICA", "day": "28 NOV", "kind": "alert",
      "head": "HONDURAS BUS PLUNGE KILLS 9",
-     "sub": "Bus hits pickup, falls into ravine.",
+     "sub": "Bus falls into ravine",
      "lon": -87.2, "lat": 14.1},
     {"region": "AFRICA", "day": "28 NOV", "kind": "war",
-     "head": "TIGRAY FIGHTING FLARES NEAR BORDER",
-     "sub": "Federal advance; G7 voices concern.",
+     "head": "TIGRAY FIGHTING FLARES",
+     "sub": "G7 voices concern",
      "lon": 39.5, "lat": 13.5},
-    {"region": "SPORT", "day": "28 NOV", "kind": "sport",
-     "head": "LAZIO STAY TOP WITH 2-1 AT TORINO",
-     "sub": "11 wins from 13; best start in years.",
-     "lon": 12.5, "lat": 41.9},
-    {"region": "SPORT", "day": "28 NOV", "kind": "sport",
-     "head": "BAYERN UNBEATEN DESPITE RED CARD",
-     "sub": "Captain sent off; leaders hold on.",
-     "lon": 11.6, "lat": 48.1},
-    # -- 27 NOV ------------------------------------------------------------
+    # -- 27 NOV (only the two strongest kept) ---------------------------
     {"region": "MIDEAST", "day": "27 NOV", "kind": "war",
-     "head": "2 MSF STAFF KILLED IN GAZA STRIKE",
-     "sub": "MSF: direct hit; Israel blames Hamas.",
+     "head": "MSF STAFF KILLED IN GAZA",
+     "sub": "MSF: direct hit on clinic",
      "lon": 34.5, "lat": 31.5},
-    {"region": "S AMERICA", "day": "27 NOV", "kind": "alert",
-     "head": "EL NINO RAINS KILL 34 IN ECUADOR",
-     "sub": "47,000 affected; Piura swamped.",
-     "lon": -78.5, "lat": -0.2},
-    {"region": "N AMERICA", "day": "27 NOV", "kind": "money",
-     "head": "US SHUTS $6BN UNITED FIDELITY",
-     "sub": "Biggest US bank failure since 2024.",
-     "lon": -87.6, "lat": 37.9},
     {"region": "EUROPE", "day": "27 NOV", "kind": "money",
      "head": "FRANCE SLIPS INTO RECESSION",
-     "sub": "GDP down 0.2% in Q3; 3rd fall in row.",
+     "sub": "GDP down 0.2% in Q3",
      "lon": 2.3, "lat": 48.9},
-    {"region": "AFRICA", "day": "27 NOV", "kind": "court",
-     "head": "KENYA CULT LEADER GUILTY AGAIN",
-     "sub": "Serving 200 yrs for 191 murders.",
-     "lon": 39.7, "lat": -4.0},
-    {"region": "EUROPE", "day": "27 NOV", "kind": "tech",
-     "head": "BELGIUM HALTS GOOGLE DATA CENTRE",
-     "sub": "3-hectare block called illegal.",
-     "lon": 4.4, "lat": 50.4},
-    {"region": "N AMERICA", "day": "27 NOV", "kind": "alert",
-     "head": "TRUMP AIDES MOVE ONTO MILITARY BASES",
-     "sub": "Cabinet cites reported Iran threats.",
-     "lon": -77.0, "lat": 38.9},
-    {"region": "N AMERICA", "day": "27 NOV", "kind": "protest",
-     "head": "MEXICO PROTESTS DEA CARTEL TIP LINE",
-     "sub": "Sheinbaum cries interference.",
-     "lon": -99.0, "lat": 19.4},
-    {"region": "S AMERICA", "day": "27 NOV", "kind": "alert",
-     "head": "PERU CHOPPER CRASH KILLS 8",
-     "sub": "Mi-17 down in VRAEM on night mission.",
-     "lon": -73.9, "lat": -12.9},
 ]
 
 TIMELINE = [
@@ -578,42 +533,43 @@ def build_sheet():
     margin = 14
 
     # --- masthead ------------------------------------------------------
-    page.text_centred(PAGE_W // 2, 16, "THE WORLD", 8, INK)
-    page.hline(margin, PAGE_W - margin - 1, 82, INK, 3)
-    page.text_centred(PAGE_W // 2, 92, "SUNDAY, 29 NOVEMBER 2026",
+    page.text_centred(PAGE_W // 2, 14, "THE WORLD", 7, INK)
+    page.hline(margin, PAGE_W - margin - 1, 70, INK, 3)
+    page.text_centred(PAGE_W // 2, 78, "SUNDAY, 29 NOVEMBER 2026",
                       3, RED)
     page.text_centred(
-        PAGE_W // 2, 116,
-        "37 STORIES  -  10 REGIONS  -  EVERY DATE CHECKED",
+        PAGE_W // 2, 104,
+        "%d STORIES  -  10 REGIONS  -  EVERY DATE CHECKED"
+        % (len(CARDS) + 1),
         2, SOFT)
-    page.hline(margin, PAGE_W - margin - 1, 140, RULE, 1)
+    page.hline(margin, PAGE_W - margin - 1, 126, RULE, 1)
 
     # --- lead ----------------------------------------------------------
-    lead_y = 150
-    lead_h = 150
+    lead_y = 134
+    lead_h = 120
     page.block(margin, lead_y, PAGE_W - 2 * margin, lead_h, CARD)
     page.frame(margin, lead_y, PAGE_W - 2 * margin, lead_h, RULE, 1)
     page.block(margin, lead_y, 6, lead_h, RED)
     lx = margin + 20
     page.text(lx, lead_y + 10, LEAD["kicker"], 2, RED)
-    page.text(lx, lead_y + 28, "SPAIN VOTES AS FAR RIGHT EYES", 4, INK)
-    page.text(lx, lead_y + 58, "A FIRST PLACE IN GOVERNMENT", 4, INK)
+    page.text(lx, lead_y + 24, "SPAIN VOTES AS FAR RIGHT EYES", 4, INK)
+    page.text(lx, lead_y + 54, "A FIRST PLACE IN GOVERNMENT", 4, INK)
     deck_lines = wrap_words(LEAD["deck"], 700, 2)
-    dy = lead_y + 92
+    dy = lead_y + 88
     for line in deck_lines[:3]:
         page.text(lx, dy, line, 2, SOFT)
         dy += 15
     # right-hand figures box
     bx = PAGE_W - margin - 200
     page.block(bx, lead_y + 12, 186, lead_h - 24, NAVY)
-    page.text_centred(bx + 93, lead_y + 26, "176 SEATS", 3, WHITE)
-    page.text_centred(bx + 93, lead_y + 54, "NEEDED FOR A", 2, WHITE)
-    page.text_centred(bx + 93, lead_y + 70, "MAJORITY", 2, WHITE)
-    page.text_centred(bx + 93, lead_y + 100, "POLLS CLOSE 19:00 GMT", 1,
+    page.text_centred(bx + 93, lead_y + 24, "176 SEATS", 3, WHITE)
+    page.text_centred(bx + 93, lead_y + 52, "NEEDED FOR A", 2, WHITE)
+    page.text_centred(bx + 93, lead_y + 68, "MAJORITY", 2, WHITE)
+    page.text_centred(bx + 93, lead_y + 94, "POLLS CLOSE 19:00 GMT", 1,
                       (200, 210, 225))
 
     # --- map -----------------------------------------------------------
-    map_y = 308
+    map_y = 262
     page.text(margin, map_y, "WHERE THE DAY HAPPENED", 2, INK)
     page.text(PAGE_W - margin - text_width("DOTS = ONE STORY EACH", 1),
               map_y + 4, "DOTS = ONE STORY EACH", 1, SOFT)
@@ -621,15 +577,15 @@ def build_sheet():
     for card in CARDS:
         dots.append((card["lon"], card["lat"],
                      REGION_STYLE[card["region"]]))
-    paint_map(page, margin, map_y + 18, PAGE_W - 2 * margin, 94, dots)
+    paint_map(page, margin, map_y + 18, PAGE_W - 2 * margin, 64, dots)
 
     # --- story grid ----------------------------------------------------
-    grid_y = 428
-    cols = 4
-    rows = 9
-    gap = 5
+    grid_y = 352
+    cols = 3
+    rows = 8
+    gap = 4
     cw = (PAGE_W - 2 * margin - (cols - 1) * gap) // cols
-    ch = 54
+    ch = 74
     for idx, card in enumerate(CARDS):
         col = idx % cols
         row = idx // cols
@@ -638,28 +594,31 @@ def build_sheet():
         colour = REGION_STYLE[card["region"]]
         page.block(x, y, cw, ch, CARD)
         page.frame(x, y, cw, ch, RULE, 1)
-        page.block(x, y, cw, 3, colour)
-        draw_icon(page, x + cw - 20, y + 6, card["kind"], colour)
-        page.text(x + 8, y + 6,
+        page.block(x, y, cw, 4, colour)
+        draw_icon(page, x + cw - 21, y + 4, card["kind"], colour)
+        page.text(x + 8, y + 5,
                   card["region"] + "  -  " + card["day"], 1, colour)
-        head_lines = wrap_words(card["head"], cw - 16, 2)
-        hy = y + 15
+        head_lines = wrap_words(card["head"], 290, 3)
+        hy = y + 14
         for line in head_lines[:2]:
-            page.text(x + 8, hy, line, 2, INK)
-            hy += 14
-        sub_lines = wrap_words(card["sub"], cw - 16, 1)
+            page.text(x + 8, hy, line, 3, INK)
+            hy += 21
+        sub_lines = wrap_words(card["sub"], 312, 2)
         if sub_lines:
-            page.text(x + 8, y + ch - 10, sub_lines[0], 1, SOFT)
+            page.text(x + 8, y + 59, sub_lines[0], 2, SOFT)
 
     # --- timeline ------------------------------------------------------
-    tl_y = 960
+    tl_y = 976
     page.hline(margin, PAGE_W - margin - 1, tl_y, RULE, 2)
     slot = (PAGE_W - 2 * margin) // len(TIMELINE)
     for i, (when, what) in enumerate(TIMELINE):
         cx = margin + slot * i + slot // 2
         page.disc(cx, tl_y, 5, RED)
-        page.text_centred(cx, tl_y + 10, when, 1, RED)
-        page.text_centred(cx, tl_y + 20, what, 1, INK)
+        w1 = text_width(when, 1)
+        w2 = text_width(what, 1)
+        x0 = cx - (w1 + 12 + w2) // 2
+        page.text(x0, tl_y + 10, when, 1, RED)
+        page.text(x0 + w1 + 12, tl_y + 10, what, 1, INK)
 
     # --- footer / audit ------------------------------------------------
     counts = {}
@@ -670,11 +629,11 @@ def build_sheet():
         "%s X%d" % (day, counts[day])
         for day in ("29 NOV", "28 NOV", "27 NOV"))
         + "  -  ALL DATES VERIFIED AGAINST THE DAY'S REPORTING")
-    foot_y = PAGE_H - 24
+    foot_y = PAGE_H - 22
     page.hline(margin, PAGE_W - margin - 1, foot_y - 6, INK, 2)
     page.text_centred(PAGE_W // 2, foot_y + 2, audit, 1, INK)
     page.text_centred(
-        PAGE_W // 2, foot_y + 14,
+        PAGE_W // 2, foot_y + 12,
         "SOURCES: REUTERS, AP, CNN, AFP, BBC, AL JAZEERA, THE GUARDIAN",
         1, SOFT)
     return page
